@@ -24,11 +24,7 @@ def search_events(
     fts_query = _safe_fts_query(query)
     if not fts_query:
         return []
-    sql = (
-        "SELECT e.* FROM events_fts f "
-        "JOIN events e ON e.id = f.rowid "
-        "WHERE events_fts MATCH ?"
-    )
+    sql = "SELECT e.* FROM events_fts f JOIN events e ON e.id = f.rowid WHERE events_fts MATCH ?"
     params: list[Any] = [fts_query]
     if session_id is not None:
         sql += " AND e.session_id = ?"

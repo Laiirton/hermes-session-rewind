@@ -272,14 +272,7 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
     let cancelled = false;
     setSearching(true);
     const dispose = ctx.setTimeout(() => {
-      void searchEvents(
-        ctx,
-        selectedSessionId,
-        query,
-        30,
-        searchKind || null,
-        searchTool || null
-      )
+      void searchEvents(ctx, selectedSessionId, query, 30, searchKind || null, searchTool || null)
         .then((page) => {
           if (!cancelled) {
             setSearchResults(page.items);
@@ -624,12 +617,16 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
                         }}
                       />
                     </div>
-                    <span id="rp-search-kind-note" className="rp-meta" style={{display:'none'}}>Kind and tool filters narrow the search.</span>
+                    <span id="rp-search-kind-note" className="rp-meta" style={{ display: 'none' }}>
+                      Kind and tool filters narrow the search.
+                    </span>
                     {searchActive ? (
                       searching ? (
                         <div className="rp-meta">Searching...</div>
                       ) : searchResults === null || searchResults.length === 0 ? (
-                        <div className="rp-meta">No event matches Ã¢â‚¬Å“{eventQuery.trim()}Ã¢â‚¬Â.</div>
+                        <div className="rp-meta">
+                          No event matches Ã¢â‚¬Å“{eventQuery.trim()}Ã¢â‚¬Â.
+                        </div>
                       ) : (
                         <div className="rp-events rp-search-results">
                           {searchResults.map((event) => (
@@ -804,4 +801,3 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
     </div>
   );
 }
-

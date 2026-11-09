@@ -5,7 +5,14 @@ import type { ReactNode } from 'react';
 
 import { commitFork, prepareFork, resolveVerify } from '../api';
 import type { EventSummary, ForkPlan, SessionSummary, VerifyResolution } from '../api';
-import { errorMessage, formatTime, OPEN_RECORDING_HINT, parseCommitError, reusedChildNote, shortId } from '../format';
+import {
+  errorMessage,
+  formatTime,
+  OPEN_RECORDING_HINT,
+  parseCommitError,
+  reusedChildNote,
+  shortId
+} from '../format';
 import { branchPoint } from '../forkPrefix';
 import {
   differsFromSession,

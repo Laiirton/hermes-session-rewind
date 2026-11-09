@@ -1,9 +1,37 @@
 import type { PluginContext } from '@hermes/plugin-sdk';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { cleanupFork, createBookmark, getCompare, getWorkspaceState, listBookmarks, reconcileBranch, verifyFork } from '../api';
-import type { Bookmark, BranchDetail, CompareResponse, EventDetail, EventSummary, TurnSummary, WorkspaceState } from '../api';
-import { cleanupWarning, errorMessage, formatDuration, formatNumber, formatTime, frozenOutcome, outcomeLabel, outcomeTone, plural, shortId, verifyOutcome } from '../format';
+import {
+  cleanupFork,
+  createBookmark,
+  getCompare,
+  getWorkspaceState,
+  listBookmarks,
+  reconcileBranch,
+  verifyFork
+} from '../api';
+import type {
+  Bookmark,
+  BranchDetail,
+  CompareResponse,
+  EventDetail,
+  EventSummary,
+  TurnSummary,
+  WorkspaceState
+} from '../api';
+import {
+  cleanupWarning,
+  errorMessage,
+  formatDuration,
+  formatNumber,
+  formatTime,
+  frozenOutcome,
+  outcomeLabel,
+  outcomeTone,
+  plural,
+  shortId,
+  verifyOutcome
+} from '../format';
 import { formatPayloadText, jsonTokens } from '../jsonFormat';
 import { COLLAPSED_KINDS, pairToolEvents } from '../turnEvents';
 import { Icon } from './icons';
@@ -96,7 +124,9 @@ export function TimelineRow({
           onKeyDown={(event) => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
               event.preventDefault();
-              const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.rp-turn-row'));
+              const buttons = Array.from(
+                document.querySelectorAll<HTMLButtonElement>('.rp-turn-row')
+              );
               const idx = buttons.indexOf(event.currentTarget);
               if (idx !== -1) {
                 const next = event.key === 'ArrowDown' ? buttons[idx + 1] : buttons[idx - 1];
@@ -158,8 +188,8 @@ export function TimelineRow({
               ))}
               {hidden > 0 ? (
                 <div className="rp-aside-note">
-                  {plural(turn.api_requests, 'model request')} Ã‚Â· {plural(turn.event_count, 'event')}{' '}
-                  in this turn
+                  {plural(turn.api_requests, 'model request')} Ã‚Â·{' '}
+                  {plural(turn.event_count, 'event')} in this turn
                 </div>
               ) : null}
             </>
@@ -488,11 +518,11 @@ export function Inspector({
           {bookmarks.map((b) => (
             <div key={b.id} className="rp-bookmark">
               <span className="rp-bookmark-label">{b.label}</span>
-              {b.event_id !== null ? (
-                <span className="rp-mono">#{b.event_id}</span>
-              ) : null}
+              {b.event_id !== null ? <span className="rp-mono">#{b.event_id}</span> : null}
               {b.event_id === detail.id ? (
-                <span className="rp-badge" data-tone="ok">here</span>
+                <span className="rp-badge" data-tone="ok">
+                  here
+                </span>
               ) : null}
             </div>
           ))}
@@ -778,7 +808,9 @@ export function ComparePanel({
             <div className="rp-panel">
               <div className="rp-card-label">
                 Original
-                {compare.left?.frozen_at ? ` Ã‚Â· frozen ${formatTime(compare.left.frozen_at)}` : ''}
+                {compare.left?.frozen_at
+                  ? ` Ã‚Â· frozen ${formatTime(compare.left.frozen_at)}`
+                  : ''}
               </div>
               <div className="rp-metrics">
                 <Metric
@@ -876,9 +908,3 @@ export function ComparePanel({
     </div>
   );
 }
-
-
-
-
-
-

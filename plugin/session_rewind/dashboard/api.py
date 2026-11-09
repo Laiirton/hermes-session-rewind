@@ -309,9 +309,7 @@ def create_router(database: Database, settings: Settings | None = None) -> APIRo
 
     @router.get("/sessions/{session_id}/bookmarks", response_model=list[BookmarkResponse])
     def list_bookmarks(session_id: str) -> list[BookmarkResponse]:
-        return [
-            BookmarkResponse(**row) for row in read_store().list_bookmarks(session_id)
-        ]
+        return [BookmarkResponse(**row) for row in read_store().list_bookmarks(session_id)]
 
     @router.post("/bookmarks", response_model=BookmarkResponse)
     def create_bookmark(payload: BookmarkRequest) -> BookmarkResponse:

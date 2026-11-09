@@ -477,5 +477,3 @@ class ReadStore:
         metrics["ended_at"] = float(last["ts"]) if last is not None else None
         metrics["frozen_at"] = before_ts
         return metrics
-
-

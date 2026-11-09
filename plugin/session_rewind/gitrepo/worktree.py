@@ -83,12 +83,8 @@ class WorktreeManager:
             )
             if refs.returncode != 0:
                 return None
-            exclusions.extend(
-                line.strip() for line in refs.stdout.splitlines() if line.strip()
-            )
-            listing = self._shadow.run(
-                target, ["worktree", "list", "--porcelain"], timeout=5.0
-            )
+            exclusions.extend(line.strip() for line in refs.stdout.splitlines() if line.strip())
+            listing = self._shadow.run(target, ["worktree", "list", "--porcelain"], timeout=5.0)
             if listing.returncode != 0:
                 return None
             for line in listing.stdout.splitlines():

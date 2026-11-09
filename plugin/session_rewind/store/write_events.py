@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import sqlite3
 from collections.abc import Iterable, Sequence
@@ -361,5 +361,3 @@ class WriteStore:
                 list(session_ids),
             )
         return int(cursor.rowcount or 0)
-
-
