@@ -188,8 +188,8 @@ export function TimelineRow({
               ))}
               {hidden > 0 ? (
                 <div className="rp-aside-note">
-                  {plural(turn.api_requests, 'model request')} Ã‚Â·{' '}
-                  {plural(turn.event_count, 'event')} in this turn
+                  {plural(turn.api_requests, 'model request')} · {plural(turn.event_count, 'event')}{' '}
+                  in this turn
                 </div>
               ) : null}
             </>
@@ -474,11 +474,11 @@ export function Inspector({
       </div>
       <div className="rp-inspect-meta">
         <span className="rp-mono">#{detail.id}</span>
-        <span className="rp-inspect-sep">Ã‚Â·</span>
+        <span className="rp-inspect-sep">·</span>
         <span className="rp-mono">seq {detail.seq}</span>
         {detail.duration_ms !== null ? (
           <>
-            <span className="rp-inspect-sep">Ã‚Â·</span>
+            <span className="rp-inspect-sep">·</span>
             <span className="rp-mono" title={`${detail.duration_ms} ms`}>
               {formatDuration(detail.duration_ms)}
             </span>
@@ -808,9 +808,7 @@ export function ComparePanel({
             <div className="rp-panel">
               <div className="rp-card-label">
                 Original
-                {compare.left?.frozen_at
-                  ? ` Ã‚Â· frozen ${formatTime(compare.left.frozen_at)}`
-                  : ''}
+                {compare.left?.frozen_at ? ` · frozen ${formatTime(compare.left.frozen_at)}` : ''}
               </div>
               <div className="rp-metrics">
                 <Metric

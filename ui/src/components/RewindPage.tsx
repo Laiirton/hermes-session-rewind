@@ -463,10 +463,10 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
                     </span>
                   </span>
                   <span className="rp-meta">
-                    {session.model ?? 'unknown model'} Ã‚Â· {plural(session.event_count, 'event')}
+                    {session.model ?? 'unknown model'} · {plural(session.event_count, 'event')}
                   </span>
                   <span className="rp-meta rp-meta-dim">
-                    {outcomeLabel(session.outcome)} Ã‚Â·{' '}
+                    {outcomeLabel(session.outcome)} ·{' '}
                     {formatNumber(session.tokens_in + session.tokens_out)} tokens
                   </span>
                 </button>
@@ -508,7 +508,7 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
                   {selectedSession.model ?? 'unknown model'}
                   {selectedSession.ended_at === null ? (
                     <span title={OPEN_RECORDING_HINT}>
-                      {` Ã‚Â· ${openRecordingNote(selectedSession.last_event_at)}`}
+                      {` · ${openRecordingNote(selectedSession.last_event_at)}`}
                     </span>
                   ) : (
                     ''
@@ -624,9 +624,7 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
                       searching ? (
                         <div className="rp-meta">Searching...</div>
                       ) : searchResults === null || searchResults.length === 0 ? (
-                        <div className="rp-meta">
-                          No event matches Ã¢â‚¬Å“{eventQuery.trim()}Ã¢â‚¬Â.
-                        </div>
+                        <div className="rp-meta">No event matches “{eventQuery.trim()}”.</div>
                       ) : (
                         <div className="rp-events rp-search-results">
                           {searchResults.map((event) => (
@@ -685,7 +683,7 @@ export function RewindPage({ ctx }: { ctx: PluginContext }): ReactNode {
                           </button>
                         ) : (
                           <div className="rp-tail">
-                            {plural(visibleTurns.length, 'turn')} Ã‚Â· start of the recording
+                            {plural(visibleTurns.length, 'turn')} · start of the recording
                           </div>
                         )}
                       </>
